@@ -1,0 +1,26 @@
+{
+  "apps": [
+    {
+      "id": "la-botella-clientes",
+      "nombre": "La Botella Clientes",
+      "icono": "C",
+      "descripcion": "La app para los clientes de La Botella.",
+      "version": "1.0",
+      "fecha": "2026-12-04",
+      "archivo": "apks/la-botella-clientes.apk",
+      "tamano": "",
+      "notas": "Primera versión."
+    },
+    {
+      "id": "la-botella-conductores",
+      "nombre": "La Botella Conductores",
+      "icono": "D",
+      "descripcion": "La app para los conductores de La Botella.",
+      "version": "1.0",
+      "fecha": "2026-12-04",
+      "archivo": "apks/la-botella-conductores.apk",
+      "tamano": "",
+      "notas": "Primera versión."
+    }
+  ]
+}
