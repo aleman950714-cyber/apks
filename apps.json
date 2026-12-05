@@ -21,6 +21,17 @@
       "archivo": "apks/la-botella-conductores.apk",
       "tamano": "",
       "notas": "Primera versión."
+    },
+    {
+      "id": "la-botella-clientes-apk",
+      "nombre": "la_botella_clientes.apk",
+      "icono": "W",
+      "descripcion": "La mejor manera de llegar a donde quieras gestionando el transporte desde el teléfono.",
+      "archivo": "apks/la-botella-clientes-apk.apk",
+      "version": "1.0",
+      "fecha": "2026-12-05",
+      "tamano": "24 MB",
+      "notas": "*Interacción con chóferes"
     }
   ]
 }
