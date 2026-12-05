@@ -12,17 +12,6 @@
       "notas": "Primera versión."
     },
     {
-      "id": "la-botella-conductores",
-      "nombre": "La Botella Conductores",
-      "icono": "D",
-      "descripcion": "La app para los conductores de La Botella.",
-      "version": "1.0",
-      "fecha": "2026-12-04",
-      "archivo": "apks/la-botella-conductores.apk",
-      "tamano": "",
-      "notas": "Primera versión."
-    },
-    {
       "id": "la-botella-clientes-apk",
       "nombre": "la_botella_clientes.apk",
       "icono": "W",
