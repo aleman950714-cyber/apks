@@ -9,7 +9,9 @@
       "version": "1.0",
       "fecha": "2026-12-05",
       "tamano": "24 MB",
-      "notas": "*Interacción con chóferes"
+      "notas": "*Interacción con chóferes",
+      "iconoImg": "apks/icons/la-botella-clientes-apk.png",
+      "iconoV": 1796461002467
     },
     {
       "id": "la-botella-conductores-apk",
