@@ -32,6 +32,17 @@
       "fecha": "2026-12-05",
       "tamano": "24 MB",
       "notas": "*Interacción con chóferes"
+    },
+    {
+      "id": "la-botella-conductores-apk",
+      "nombre": "la_botella_conductores.apk",
+      "icono": "X",
+      "descripcion": "Alternativa extra para choferes, la mejor forma de tener tus viajes desde la comodidad del teléfono.",
+      "archivo": "apks/la-botella-conductores-apk.apk",
+      "version": "1.0",
+      "fecha": "2026-12-05",
+      "tamano": "23 MB",
+      "notas": ""
     }
   ]
 }
