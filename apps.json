@@ -22,7 +22,9 @@
       "version": "1.0",
       "fecha": "2026-12-05",
       "tamano": "23 MB",
-      "notas": ""
+      "notas": "",
+      "iconoImg": "apks/icons/la-botella-conductores-apk.png",
+      "iconoV": 1796461618733
     }
   ]
 }
