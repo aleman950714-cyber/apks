@@ -5,35 +5,35 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Descargas · La Botella</title>
 <style>
-:root{--bg:#eef1ec;--card:#fff;--ink:#14261f;--mut:#5d6b64;--line:#d9dfd8;--btn:#0d5a45;--btn2:#094434;--amb:#e3a72f;--err:#b3261e}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1a16;--card:#17251f;--ink:#e9f0ec;--mut:#98a9a1;--line:#27382f;--btn:#14805f;--btn2:#0f6b50;--err:#ff8a80}}
+:root{--negro:#0b0b0c;--blanco:#fff;--oro:#c9a24a;--oro2:#b08d3a;--gris:#666;--linea:#e4e4e4;--claro:#bdbdbd;--err:#b3261e}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{margin:0;background:var(--negro);color:var(--blanco);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .wrap{max-width:720px;margin:0 auto;padding:32px 18px 64px}
 h1{font:700 clamp(2rem,7vw,3rem)/1.05 Georgia,"Times New Roman",serif;margin:0 0 8px;letter-spacing:-.01em}
-.sub{color:var(--mut);margin:0 0 28px;max-width:46ch}
-.app{display:grid;grid-template-columns:72px 1fr;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
-.ico{width:72px;height:72px;border-radius:18px;background:var(--btn);color:#fff;display:grid;place-items:center;font:700 2.2rem Georgia,serif;border-bottom:5px solid var(--amb)}
+h1::after{content:"";display:block;width:64px;height:4px;background:var(--oro);margin-top:14px}
+.sub{color:var(--claro);margin:0 0 28px;max-width:46ch}
+.app{display:grid;grid-template-columns:72px 1fr;gap:16px;background:var(--blanco);color:var(--negro);border:1px solid var(--oro);border-radius:14px;padding:18px;margin-bottom:14px}
+.ico{width:72px;height:72px;border-radius:18px;background:var(--negro);color:var(--oro);display:grid;place-items:center;font:700 2.2rem Georgia,serif;border-bottom:5px solid var(--oro)}
 .app h2{margin:0;font-size:1.2rem}
-.app p{margin:2px 0 8px;color:var(--mut)}
-.meta{font-size:.88rem;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 14px;margin-bottom:12px}
-.meta b{color:var(--ink);font-weight:600}
+.app p{margin:2px 0 8px;color:var(--gris)}
+.meta{font-size:.88rem;color:var(--gris);display:flex;flex-wrap:wrap;gap:4px 14px;margin-bottom:12px}
+.meta b{color:var(--negro);font-weight:600}
 .notas{font-size:.9rem;margin:0 0 12px}
-.dl{display:inline-block;background:var(--btn);color:#fff;text-decoration:none;font:600 1rem system-ui,sans-serif;padding:11px 22px;border-radius:10px;border:0;cursor:pointer;margin:4px 0}
-.dl:hover{background:var(--btn2)}
-.dl.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.dl:focus-visible,summary:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
-details{margin-top:26px;border-top:1px solid var(--line);padding-top:16px}
+.dl{display:inline-block;background:var(--oro);color:var(--negro);text-decoration:none;font:700 1rem system-ui,sans-serif;padding:11px 22px;border-radius:10px;border:0;cursor:pointer;margin:4px 0}
+.dl:hover{background:var(--oro2)}
+.dl.sec{background:transparent;color:var(--negro);border:1px solid var(--negro)}
+.dl:focus-visible,summary:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--oro);outline-offset:2px}
+details{margin-top:26px;border-top:1px solid #2b2b2d;padding-top:16px}
 summary{cursor:pointer;font-weight:600}
-details ol{color:var(--mut);padding-left:20px;max-width:56ch}
-.msg{color:var(--mut)}
+details ol{color:var(--claro);padding-left:20px;max-width:56ch}
+.msg{color:var(--gris)}
 .adm{margin-top:40px;font-size:.85rem}
-.adm a{color:var(--mut)}
+.adm a{color:var(--claro)}
 /* rueda de progreso */
-.ring{--p:0;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;flex:none;background:conic-gradient(var(--btn) calc(var(--p)*1%),var(--line) 0)}
-.ring::before{content:"";grid-area:1/1;width:50px;height:50px;border-radius:50%;background:var(--card)}
-.ring b{grid-area:1/1;position:relative;font-size:.85rem}
-.ring.spin{background:conic-gradient(var(--btn) 28%,var(--line) 0);animation:giro 1s linear infinite}
+.ring{--p:0;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;flex:none;background:conic-gradient(var(--oro) calc(var(--p)*1%),var(--linea) 0)}
+.ring::before{content:"";grid-area:1/1;width:50px;height:50px;border-radius:50%;background:var(--blanco)}
+.ring b{grid-area:1/1;position:relative;font-size:.85rem;color:var(--negro)}
+.ring.spin{background:conic-gradient(var(--oro) 28%,var(--linea) 0);animation:giro 1s linear infinite}
 .ring.spin b{display:none}
 @keyframes giro{to{transform:rotate(1turn)}}
 @media (prefers-reduced-motion:reduce){.ring.spin{animation-duration:3s}}
@@ -44,14 +44,19 @@ details ol{color:var(--mut);padding-left:20px;max-width:56ch}
 .centro .ring{width:110px;height:110px}
 .centro .ring::before{width:88px;height:88px}
 .centro .ring b{font-size:1.3rem}
-dialog{border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:20px;width:min(92vw,460px)}
-dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog{border:2px solid var(--oro);border-radius:14px;background:var(--blanco);color:var(--negro);padding:20px;width:min(92vw,460px)}
+dialog::backdrop{background:rgba(0,0,0,.78)}
 dialog h3{margin:0 0 10px;font:700 1.3rem Georgia,serif}
-dialog label{display:block;font-size:.9rem;color:var(--mut);margin:10px 0}
-dialog input:not([type=radio]){display:block;width:100%;margin-top:4px;padding:10px;font-size:1rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+dialog label{display:block;font-size:.9rem;color:var(--gris);margin:10px 0}
+dialog input:not([type=radio]){display:block;width:100%;margin-top:4px;padding:10px;font-size:1rem;border:1px solid var(--linea);border-radius:8px;background:#f4f4f4;color:var(--negro)}
+dialog a{color:var(--negro)}
 dialog .dl{display:block;width:100%;text-align:center}
-.op{display:flex;gap:10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:8px;margin:6px 0;color:var(--ink)!important;font-size:1rem!important}
+.op{display:flex;gap:10px;align-items:center;padding:10px;border:1px solid var(--linea);border-radius:8px;margin:6px 0;color:var(--negro)!important;font-size:1rem!important}
 .error{color:var(--err);min-height:1.2em;margin:10px 0 0;font-size:.9rem}
+.dg{list-style:none;padding:0;margin:0 0 10px;font-size:.88rem}
+.dg li{padding:6px 0;border-bottom:1px solid var(--linea)}
+.dg li.mal{color:var(--err);font-weight:600}
+.dr{white-space:pre-wrap;background:#f4f4f4;border-radius:8px;padding:10px;font-size:.82rem;margin:0 0 10px}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -88,7 +93,13 @@ dialog .dl{display:block;width:100%;text-align:center}
   <div data-step="pick" hidden>
     <h3>Subir una APK</h3>
     <label>Elige el archivo de tu teléfono<input id="f" type="file"></label>
-    <p class="msg"><a href="#" id="otk">Cambiar el token</a><br><a href="#" id="salir">Cerrar sesión</a></p>
+    <p class="msg"><a href="#" id="dgl">Probar la conexión con GitHub</a><br><a href="#" id="otk">Cambiar el token</a><br><a href="#" id="salir">Cerrar sesión</a></p>
+  </div>
+  <div data-step="diag" hidden>
+    <h3>Prueba de conexión</h3>
+    <ul class="dg" id="dg"></ul>
+    <pre class="dr" id="dr" hidden></pre>
+    <button class="dl sec" id="dv">Volver</button>
   </div>
   <div data-step="modo" hidden>
     <h3 id="fn"></h3>
@@ -128,6 +139,8 @@ dialog .dl{display:block;width:100%;text-align:center}
 const el = (tag, cls, text) => { const e = document.createElement(tag); if(cls) e.className = cls; if(text !== undefined) e.textContent = text; return e; };
 const tam = n => { const m = n/1048576; return (m >= 10 ? Math.round(m) : m.toFixed(1)) + ' MB'; };
 const resta = s => s < 60 ? s + ' s' : Math.ceil(s/60) + ' min';
+const esperar = ms => new Promise(r => setTimeout(r, ms));
+const rutaParte = (id, i) => 'apks/' + id + '/' + String(i+1).padStart(3,'0') + '.bin';
 function pon(ring, p){ ring.classList.remove('spin'); ring.style.setProperty('--p', p); const b = ring.querySelector('b'); if(b) b.textContent = Math.round(p) + '%'; }
 function gira(ring){ ring.classList.add('spin'); }
 
@@ -135,34 +148,43 @@ function gira(ring){ ring.classList.add('spin'); }
 const lista = document.getElementById('lista');
 
 async function bajar(a, link, pr, ring, l1, l2){
-  const directo = a.archivo + '?v=' + encodeURIComponent(a.version);
+  const v = encodeURIComponent(a.version);
+  const urls = a.partes ? Array.from({length:a.partes}, (_,i) => rutaParte(a.id, i) + '?v=' + v) : [a.archivo + '?v=' + v];
   const nombre = a.id + '-v' + a.version + '.apk';
   link.style.pointerEvents = 'none'; link.style.opacity = '.6';
   pr.hidden = false; pon(ring, 0); l1.textContent = 'Conectando…'; l2.textContent = '';
+  const trozos = []; let got = 0, total = a.bytes || 0; const t0 = Date.now();
   try{
-    const r = await fetch(directo);
-    if(!r.ok || !r.body) throw new Error('sin flujo');
-    const total = +r.headers.get('content-length') || 0;
-    const rd = r.body.getReader(), partes = []; let got = 0; const t0 = Date.now();
-    if(!total) gira(ring);
-    for(;;){
-      const {done, value} = await rd.read(); if(done) break;
-      partes.push(value); got += value.length;
-      if(total){
-        const p = got*100/total, v = got/Math.max((Date.now()-t0)/1000, .2);
-        pon(ring, p);
-        l1.textContent = 'Descargando… ' + Math.floor(p) + '%';
-        l2.textContent = 'Faltan ' + tam(total-got) + ' · unos ' + resta(Math.ceil((total-got)/Math.max(v,1)));
-      }else{ l1.textContent = 'Descargando… ' + tam(got); }
+    for(const u of urls){
+      const r = await fetch(u);
+      if(r.status === 404){ const e = new Error('nd'); e.nd = true; throw e; }
+      if(!r.ok || !r.body) throw new Error('sin flujo');
+      if(!total && urls.length === 1) total = +r.headers.get('content-length') || 0;
+      if(!total) gira(ring);
+      const rd = r.body.getReader();
+      for(;;){
+        const {done, value} = await rd.read(); if(done) break;
+        trozos.push(value); got += value.length;
+        if(total){
+          const p = Math.min(100, got*100/total), vel = got/Math.max((Date.now()-t0)/1000, .2);
+          pon(ring, p);
+          l1.textContent = 'Descargando… ' + Math.floor(p) + '%';
+          l2.textContent = 'Faltan ' + tam(Math.max(0,total-got)) + ' · unos ' + resta(Math.ceil(Math.max(0,total-got)/Math.max(vel,1)));
+        }else{ l1.textContent = 'Descargando… ' + tam(got); }
+      }
     }
-    const u = URL.createObjectURL(new Blob(partes, {type:'application/vnd.android.package-archive'}));
+    const u = URL.createObjectURL(new Blob(trozos, {type:'application/vnd.android.package-archive'}));
     const x = document.createElement('a'); x.href = u; x.download = nombre; document.body.append(x); x.click(); x.remove();
     setTimeout(() => URL.revokeObjectURL(u), 120000);
     pon(ring, 100); l1.textContent = 'Descarga lista ✔';
     l2.textContent = 'Abre el archivo desde las notificaciones o Descargas para instalar.';
   }catch(e){
-    pr.hidden = true;                       // plan B: descarga directa del navegador
-    const x = document.createElement('a'); x.href = directo; x.download = nombre; document.body.append(x); x.click(); x.remove();
+    ring.classList.remove('spin');
+    if(e.nd){ pon(ring, 0); l1.textContent = 'Esta app todavía no está disponible'; l2.textContent = 'Inténtalo de nuevo más tarde.'; }
+    else if(!a.partes){                       // plan B: descarga directa del navegador
+      pr.hidden = true;
+      const x = document.createElement('a'); x.href = urls[0]; x.download = nombre; document.body.append(x); x.click(); x.remove();
+    }else{ l1.textContent = 'No se pudo completar la descarga'; l2.textContent = 'Revisa tu conexión y vuelve a intentar.'; }
   }finally{ link.style.pointerEvents = ''; link.style.opacity = ''; }
 }
 
@@ -185,8 +207,7 @@ fetch('apps.json?t=' + Date.now())
       body.append(meta);
       if(a.notas) body.append(el('p','notas',a.notas));
       const link = el('a','dl','Descargar');
-      link.href = a.archivo + '?v=' + encodeURIComponent(a.version);
-      link.setAttribute('download','');
+      link.href = a.partes ? '#' : (a.archivo + '?v=' + encodeURIComponent(a.version));
       const pr = el('div','prog'); pr.hidden = true;
       const ring = el('div','ring'); ring.append(el('b','','0%'));
       const tx = el('div'), l1 = el('div'), l2 = el('div','msg');
@@ -204,7 +225,7 @@ const OWNER = 'aleman950714-cyber', REPO = 'apks', BR = 'main';
 const HASH = '5ff4c5356b7a1630131adb073747a92632dd838ca10aee3d7b0f0a0efc224cef'; // huella de usuario:contraseña (la contraseña no está escrita aquí)
 const $ = id => document.getElementById(id);
 const dlg = $('dlg');
-let archivo = null, apps = [];
+let archivo = null, apps = [], wl = null;
 
 function go(n){ document.querySelectorAll('[data-step]').forEach(s => s.hidden = s.dataset.step !== n); err(''); }
 function err(m){ $('err').textContent = m; }
@@ -213,61 +234,80 @@ const slug = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''
 const hoy = () => new Date().toLocaleDateString('en-CA');
 const tok = () => localStorage.getItem('ghtoken');
 const H = () => ({Authorization:'Bearer ' + tok(), Accept:'application/vnd.github+json'});
-const url = p => 'https://api.github.com/repos/' + OWNER + '/' + REPO + '/contents/' + p.split('/').map(encodeURIComponent).join('/');
+const base = 'https://api.github.com/repos/' + OWNER + '/' + REPO + '/';
+const parteBytes = () => (+localStorage.getItem('parteMB') || 8) * 1048576;
 
 function fallo(status){
   const e = new Error(
+    status === 0 ? 'Se cortó la conexión con GitHub. Revisa tu internet, no apagues la pantalla e intenta de nuevo.' :
     status === 401 ? 'GitHub no acepta el token (venció o está mal copiado). Pega uno nuevo.' :
-    status === 403 || status === 404 ? 'El token no tiene permiso en el repositorio apks (debe tener Contents: Read and write).' :
+    status === 403 || status === 404 ? 'El token no tiene permiso en el repositorio apks (debe tener Contents: Read and write) o GitHub limitó las peticiones por un momento.' :
     status === 409 || status === 422 ? 'GitHub detectó un cambio al mismo tiempo. Intenta de nuevo.' :
     'GitHub respondió con error ' + status + '.');
   e.status = status; return e;
 }
-// Accept "object": también funciona con archivos de más de 1 MB (devuelve el sha)
-async function getFile(p){
-  const r = await fetch(url(p) + '?ref=' + BR + '&t=' + Date.now(), {headers:{...H(), Accept:'application/vnd.github.object+json'}, cache:'no-store'});
-  if(r.status === 404) return null;
+async function gh(metodo, ruta, cuerpo){
+  let r;
+  try{
+    r = await fetch(base + ruta, {method:metodo, headers:{...H(), ...(cuerpo ? {'Content-Type':'application/json'} : {})}, body:cuerpo ? JSON.stringify(cuerpo) : undefined, cache:'no-store'});
+  }catch(e){ throw fallo(0); }
   if(!r.ok) throw fallo(r.status);
   return r.json();
 }
-// PUT con XMLHttpRequest para poder medir el avance de la subida
-function enviar(p, cuerpo, onp){
+// Sube un trozo como "blob" de git (no cambia el repositorio hasta publicar) y mide el avance
+function enviarBlob(cuerpo, onp){
   return new Promise((ok, ko) => {
-    const x = new XMLHttpRequest(); x.open('PUT', url(p));
+    const x = new XMLHttpRequest(); x.open('POST', base + 'git/blobs');
     const h = H(); for(const k in h) x.setRequestHeader(k, h[k]);
     x.setRequestHeader('Content-Type','application/json');
     x.upload.onprogress = e => { if(onp && e.lengthComputable) onp(e.loaded/e.total); };
-    x.onload = () => (x.status >= 200 && x.status < 300) ? ok() : ko(fallo(x.status));
-    x.onerror = () => ko(new Error('Se cortó la conexión. Revisa tu internet e intenta de nuevo.'));
+    x.onload = () => {
+      if(x.status < 200 || x.status >= 300) return ko(fallo(x.status));
+      try{ ok(JSON.parse(x.responseText).sha); }catch(e){ ko(fallo(500)); }
+    };
+    x.onerror = () => ko(fallo(0));
     x.send(cuerpo);
   });
 }
 const dec = c => JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(c.replace(/\n/g,'')), x => x.charCodeAt(0))));
 const enc = o => { const u = new TextEncoder().encode(JSON.stringify(o,null,2) + '\n'); let s = ''; u.forEach(x => s += String.fromCharCode(x)); return btoa(s); };
 const b64 = f => new Promise((ok,ko) => { const r = new FileReader(); r.onload = () => ok(r.result.split(',')[1]); r.onerror = () => ko(new Error('No pude leer el archivo.')); r.readAsDataURL(f); });
-// Convierte la APK a base64 por trozos (3 MB) para no llenar la memoria del teléfono
-async function armar(f, msg, shaPrev, onp){
-  const pre = '{"message":' + JSON.stringify(msg) + ',"branch":"' + BR + '"' + (shaPrev ? ',"sha":' + JSON.stringify(shaPrev) : '') + ',"content":"';
-  const partes = [pre], CH = 3*1024*1024;
-  for(let o = 0; o < f.size; o += CH){ partes.push(await b64(f.slice(o, o+CH))); onp(Math.min(1, (o+CH)/f.size)); }
+// Convierte a base64 por trozos de 3 MB para no llenar la memoria del teléfono
+async function armarBlob(f){
+  const partes = ['{"encoding":"base64","content":"'], CH = 3*1024*1024;
+  for(let o = 0; o < f.size; o += CH) partes.push(await b64(f.slice(o, o+CH)));
   partes.push('"}'); return new Blob(partes, {type:'application/json'});
 }
-const json = (msg, contenido, shaPrev) => JSON.stringify({message:msg, content:contenido, branch:BR, sha:shaPrev});
+async function conReintentos(fn){
+  let ult;
+  for(let k = 0; k < 4; k++){
+    try{ return await fn(); }
+    catch(e){ ult = e; if(e.fatal || e.status === 401 || e.status === 403 || e.status === 404) throw e; await esperar(1500*(k+1)); }
+  }
+  throw ult;
+}
+async function leerApps(){
+  const j = await gh('GET', 'contents/apps.json?ref=' + BR + '&t=' + Date.now());
+  return dec(j.content).apps;
+}
+async function mantener(){ try{ wl = await navigator.wakeLock.request('screen'); }catch(e){} }
+function soltar(){ try{ wl && wl.release(); }catch(e){} wl = null; }
 
 $('abrir').onclick = e => { e.preventDefault(); dlg.showModal(); go(sessionStorage.adm ? (tok() ? 'pick' : 'token') : 'login'); };
 $('x').onclick = () => dlg.close();
 $('entrar').onclick = async () => {
   const h = await sha($('u').value.trim().toLowerCase() + ':' + $('p').value);
-  if(h !== HASH){ await new Promise(r => setTimeout(r,1000)); return err('Usuario o contraseña incorrectos.'); }
+  if(h !== HASH){ await esperar(1000); return err('Usuario o contraseña incorrectos.'); }
   sessionStorage.adm = '1'; $('p').value = ''; go(tok() ? 'pick' : 'token');
 };
 $('gtk').onclick = async () => {
   const t = $('tk').value.replace(/\s+/g,''); if(!t) return err('Pega el token.');
   localStorage.setItem('ghtoken', t);
   try{
-    let r = await fetch('https://api.github.com/user', {headers:H()});
+    let r;
+    try{ r = await fetch('https://api.github.com/user', {headers:H()}); }catch(e){ throw fallo(0); }
     if(r.status === 401) throw new Error('GitHub no reconoce ese token. Cópialo completo (empieza con github_pat_) o crea uno nuevo.');
-    r = await fetch('https://api.github.com/repos/' + OWNER + '/' + REPO, {headers:H()});
+    try{ r = await fetch(base.slice(0,-1), {headers:H()}); }catch(e){ throw fallo(0); }
     if(r.status === 404) throw new Error('El token es válido pero no tiene acceso al repositorio apks. Al crearlo marca "Only select repositories" y elige apks.');
     if(!r.ok) throw fallo(r.status);
     const j = await r.json();
@@ -280,23 +320,22 @@ $('salir').onclick = e => { e.preventDefault(); sessionStorage.removeItem('adm')
 $('f').onchange = e => {
   const f = e.target.files[0]; if(!f) return;
   if(!/\.apk$/i.test(f.name)) return err('Elige un archivo que termine en .apk');
-  if(f.size > 95*1048576) return err('El archivo pesa más de 95 MB y GitHub no lo acepta por este medio.');
   archivo = f; $('fn').textContent = f.name + ' (' + tam(f.size) + ')'; go('modo');
 };
 $('bn').onclick = () => go('nueva');
 $('br').onclick = async () => {
   try{
-    const cur = await getFile('apps.json'); apps = dec(cur.content).apps;
+    apps = await leerApps();
     const box = $('lr'); box.replaceChildren();
     apps.forEach((a,i) => { const l = el('label','op'); const r = el('input'); r.type = 'radio'; r.name = 'ra'; r.value = i; l.append(r, document.createTextNode(a.nombre + ' (v' + a.version + ')')); box.append(l); });
     go('rees');
-  }catch(e){ err(e.message); }
+  }catch(e){ if(e.status === 401){ localStorage.removeItem('ghtoken'); go('token'); } err(e.message); }
 };
 $('sn').onclick = () => {
   const nombre = $('nn').value.trim(), version = $('nv').value.trim();
   if(!nombre || !version) return err('Escribe el nombre y la versión.');
   const id = slug(nombre); if(!id) return err('El nombre no es válido.');
-  subir({id, nombre, icono:($('ni').value.trim() || nombre[0]).toUpperCase(), descripcion:$('nd').value.trim(), archivo:'apks/' + id + '.apk'}, true, version, $('nt').value.trim());
+  subir({id, nombre, icono:($('ni').value.trim() || nombre[0]).toUpperCase(), descripcion:$('nd').value.trim()}, true, version, $('nt').value.trim());
 };
 $('sr').onclick = () => {
   const s = document.querySelector('input[name=ra]:checked'), version = $('rv').value.trim();
@@ -304,28 +343,129 @@ $('sr').onclick = () => {
   if(!version) return err('Escribe la nueva versión.');
   subir(apps[+s.value], false, version, $('rt').value.trim());
 };
+
+/* Un solo commit con todas las partes y la lista: una sola publicación de la página */
+async function confirmar(app, nueva, version, notas, n, total, shas){
+  let ult;
+  for(let k = 0; k < 3; k++){
+    try{
+      const head = (await gh('GET', 'git/ref/heads/' + BR)).object.sha;
+      const raiz = (await gh('GET', 'git/commits/' + head)).tree.sha;
+      const arbol = await gh('GET', 'git/trees/' + raiz + '?recursive=1');
+      const rutas = new Map(arbol.tree.filter(x => x.type === 'blob').map(x => [x.path, x.sha]));
+      const propio = p => p === 'apks/' + app.id + '.apk' || p.startsWith('apks/' + app.id + '/');
+      if(nueva && [...rutas.keys()].some(propio)){ const e = new Error('Ya hay una app con ese nombre. Usa "Reescribir una existente".'); e.fatal = true; throw e; }
+      let data = {apps:[]};
+      if(rutas.has('apps.json')) data = dec((await gh('GET', 'git/blobs/' + rutas.get('apps.json'))).content);
+      const i = data.apps.findIndex(a => a.id === app.id);
+      const ant = i >= 0 ? data.apps[i] : {...app};
+      const ent = {...ant, version, fecha:hoy(), tamano:tam(total), bytes:total, notas:notas || ant.notas || ''};
+      delete ent.archivo; delete ent.partes;
+      const nuevas = [];
+      if(n === 1){ ent.archivo = 'apks/' + app.id + '.apk'; nuevas.push([ent.archivo, shas[0]]); }
+      else{ ent.partes = n; shas.forEach((s,j) => nuevas.push([rutaParte(app.id, j), s])); }
+      if(i >= 0) data.apps[i] = ent; else data.apps.push(ent);
+      const bApps = await gh('POST', 'git/blobs', {content:enc(data), encoding:'base64'});
+      const cambios = [{path:'apps.json', mode:'100644', type:'blob', sha:bApps.sha}];
+      nuevas.forEach(([p,s]) => cambios.push({path:p, mode:'100644', type:'blob', sha:s}));
+      const quedan = new Set(nuevas.map(x => x[0]));
+      for(const p of rutas.keys()) if(propio(p) && !quedan.has(p)) cambios.push({path:p, mode:'100644', type:'blob', sha:null});
+      const tr = await gh('POST', 'git/trees', {base_tree:raiz, tree:cambios});
+      const cm = await gh('POST', 'git/commits', {message:(nueva ? 'Nueva: ' : 'Actualizar: ') + app.nombre + ' v' + version, tree:tr.sha, parents:[head]});
+      await gh('PATCH', 'git/refs/heads/' + BR, {sha:cm.sha});
+      return;
+    }catch(e){ ult = e; if(e.fatal || e.status === 401 || e.status === 403 || e.status === 404) throw e; await esperar(1500*(k+1)); }
+  }
+  throw ult;
+}
+
 async function subir(app, nueva, version, notas){
   const rg = $('rg'), t = x => $('pt').textContent = x, m = x => $('pm').textContent = x;
-  go('prog'); pon(rg, 0); t('Preparando…'); m('No cierres esta ventana.');
+  go('prog'); pon(rg, 0); t('Preparando…'); m('No apagues la pantalla ni cambies de app.');
+  await mantener();
   try{
-    const ex = await getFile(app.archivo);
-    if(nueva && ex) throw new Error('Ya hay una app con ese nombre. Usa "Reescribir una existente".');
-    t('Preparando el archivo…');
-    const cuerpo = await armar(archivo, (nueva ? 'Nueva: ' : 'Actualizar: ') + app.nombre + ' v' + version, ex && ex.sha, p => pon(rg, p*100));
-    t('Subiendo la APK…'); pon(rg, 0);
-    await enviar(app.archivo, cuerpo, p => { pon(rg, p*100); if(p >= 1){ gira(rg); t('GitHub la está guardando…'); } });
-    t('Actualizando la lista…'); gira(rg);
-    const cur = await getFile('apps.json'), data = dec(cur.content);
-    const i = data.apps.findIndex(a => a.id === app.id), datos = {version, fecha:hoy(), tamano:tam(archivo.size)};
-    if(i < 0) data.apps.push({...app, ...datos, notas}); else data.apps[i] = {...data.apps[i], ...datos, notas:notas || data.apps[i].notas};
-    await enviar('apps.json', json('Lista: ' + app.nombre + ' v' + version, enc(data), cur.sha));
+    const total = archivo.size, PB = parteBytes(), n = Math.max(1, Math.ceil(total/PB)), shas = [];
+    for(let i = 0; i < n; i++){
+      t(n > 1 ? 'Subiendo parte ' + (i+1) + ' de ' + n + '…' : 'Subiendo la APK…');
+      const trozo = archivo.slice(i*PB, Math.min(total, (i+1)*PB));
+      shas.push(await conReintentos(async () => enviarBlob(await armarBlob(trozo), p => pon(rg, (i+p)/n*100))));
+      pon(rg, (i+1)/n*100);
+    }
+    t('Publicando…'); gira(rg);
+    await confirmar(app, nueva, version, notas, n, total, shas);
     pon(rg, 100); t('¡Listo! ✔'); m('La página se actualiza en 1 o 2 minutos. Luego recárgala para ver los cambios.');
     archivo = null; $('f').value = '';
   }catch(e){
     if(e.status === 401){ localStorage.removeItem('ghtoken'); go('token'); return err(e.message); }
     t('No se pudo subir'); m(''); rg.classList.remove('spin'); err(e.message);
-  }
+  }finally{ soltar(); }
 }
+
+/* ---------- Prueba de conexión ---------- */
+async function paso(nombre, fn){
+  const li = el('li','',nombre + '…'); $('dg').append(li); const t0 = performance.now();
+  try{
+    const info = await fn(); const ms = Math.round(performance.now() - t0);
+    li.textContent = '✔ ' + nombre + (info ? ' — ' + info : '') + ' (' + ms + ' ms)'; return {ok:true, ms};
+  }catch(e){ li.textContent = '✖ ' + nombre + ' — ' + e.message; li.className = 'mal'; return {ok:false, e}; }
+}
+async function pruebaBlob(mb){
+  const bytes = Math.round(mb*1048576), d = new Uint8Array(bytes);
+  for(let o = 0; o < bytes; o += 65536) crypto.getRandomValues(d.subarray(o, Math.min(o+65536, bytes)));
+  const cuerpo = await armarBlob(new Blob([d])), t0 = performance.now();
+  await enviarBlob(cuerpo); return (performance.now() - t0)/1000;
+}
+async function diagnostico(){
+  go('diag'); $('dg').replaceChildren(); $('dr').hidden = true; $('dr').textContent = '';
+  const fin = (txt) => { $('dr').textContent = txt; $('dr').hidden = false; };
+  let r = await paso('Internet y GitHub', async () => {
+    try{ const x = await fetch('https://api.github.com/rate_limit'); if(!x.ok) throw 0; }
+    catch(e){ throw new Error('no se llega a api.github.com (¿VPN, DNS o red bloqueada?)'); }
+    return 'responde';
+  });
+  if(!r.ok) return fin('Sin conexión con GitHub desde este teléfono. Prueba con otra red (datos o Wi-Fi), sin VPN.');
+  r = await paso('Token guardado', async () => {
+    if(!tok()) throw new Error('no hay token guardado');
+    let x; try{ x = await fetch('https://api.github.com/user', {headers:H()}); }catch(e){ throw fallo(0); }
+    if(!x.ok) throw fallo(x.status);
+    return 'usuario ' + (await x.json()).login;
+  });
+  if(!r.ok) return fin('El token no sirve. Entra a "Cambiar el token" y pega uno nuevo.');
+  r = await paso('Acceso y permiso de escritura', async () => {
+    let x; try{ x = await fetch(base.slice(0,-1), {headers:H()}); }catch(e){ throw fallo(0); }
+    if(!x.ok) throw fallo(x.status);
+    const j = await x.json(); if(j.permissions && !j.permissions.push) throw new Error('solo lectura');
+    return j.private ? 'repositorio privado' : 'repositorio público';
+  });
+  if(!r.ok) return fin('El token no tiene permiso de escritura. Créalo con Contents: Read and write.');
+  const lineas = [];
+  r = await paso('Contenido del repositorio', async () => {
+    const head = (await gh('GET', 'git/ref/heads/' + BR)).object.sha;
+    const raiz = (await gh('GET', 'git/commits/' + head)).tree.sha;
+    const arbol = await gh('GET', 'git/trees/' + raiz + '?recursive=1');
+    const fs = arbol.tree.filter(x => x.type === 'blob'); let suma = 0;
+    fs.forEach(x => { suma += x.size || 0; if(x.path.startsWith('apks/')) lineas.push(x.path + '  ' + tam(x.size||0)); });
+    lineas.push('Total del repositorio: ' + tam(suma) + ' en ' + fs.length + ' archivos');
+    return fs.length + ' archivos, ' + tam(suma);
+  });
+  let mejor = 0, mbps = 0;
+  for(const mb of [1, 4, 12]){
+    const q = await paso('Subida de prueba de ' + mb + ' MB', async () => {
+      const s = await pruebaBlob(mb); mbps = mb*8/s; return mbps.toFixed(1) + ' Mbps';
+    });
+    if(!q.ok) break; mejor = mb;
+  }
+  localStorage.setItem('parteMB', mejor >= 12 ? 12 : mejor >= 4 ? 4 : 1);
+  let txt = lineas.join('\n') + '\n\n';
+  if(!mejor) txt += 'La subida más pequeña falló. La conexión de este teléfono no logra enviar datos a GitHub (red, VPN o bloqueo). Prueba con otra red.';
+  else{
+    txt += 'Las APK se subirán en partes de ' + (mejor >= 12 ? 12 : mejor >= 4 ? 4 : 1) + ' MB.';
+    if(mbps) txt += '\nVelocidad de subida: ' + mbps.toFixed(1) + ' Mbps. Una APK de 50 MB tardaría unos ' + resta(Math.ceil(50*8/mbps)) + '.';
+  }
+  fin(txt);
+}
+$('dgl').onclick = e => { e.preventDefault(); diagnostico(); };
+$('dv').onclick = () => go('pick');
 </script>
 </body>
 </html>
