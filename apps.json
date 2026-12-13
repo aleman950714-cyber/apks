@@ -11,6 +11,18 @@
       "bytes": 38517961,
       "notas": "*Coger botella desde cualquier lugar",
       "partes": 5
+    },
+    {
+      "id": "la-botella-conductores-apk",
+      "nombre": "la_botella_conductores.apk",
+      "icono": "B",
+      "descripcion": "Alternativa extra para choferes, la mejor forma de tener tus viajes desde la comodidad del teléfono.",
+      "version": "1.8",
+      "fecha": "2026-12-12",
+      "tamano": "37 MB",
+      "bytes": 38422045,
+      "notas": "*Toma tus viajes desde el teléfono",
+      "partes": 5
     }
   ]
 }
