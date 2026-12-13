@@ -1,3 +1,16 @@
 {
-  "apps": []
+  "apps": [
+    {
+      "id": "la-botella-clientes-apk",
+      "nombre": "la_botella_clientes.apk",
+      "icono": "A",
+      "descripcion": "La mejor manera de llegar a donde quieras gestionando el transporte desde el teléfono.",
+      "version": "1.8",
+      "fecha": "2026-12-12",
+      "tamano": "37 MB",
+      "bytes": 38517961,
+      "notas": "*Coger botella desde cualquier lugar",
+      "partes": 5
+    }
+  ]
 }
