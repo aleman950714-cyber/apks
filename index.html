@@ -14,11 +14,6 @@ h1{font:700 clamp(2rem,7vw,3rem)/1.05 Georgia,"Times New Roman",serif;margin:0 0
 .sub{color:var(--mut);margin:0 0 28px;max-width:46ch}
 .app{display:grid;grid-template-columns:72px 1fr;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
 .ico{width:72px;height:72px;border-radius:18px;background:var(--btn);color:#fff;display:grid;place-items:center;font:700 2.2rem Georgia,serif;border-bottom:5px solid var(--amb)}
-.ico.img{background:transparent;padding:0;overflow:hidden}
-.ico img{width:100%;height:100%;object-fit:cover;display:block}
-.app.dest{border-color:var(--amb);box-shadow:0 0 0 2px var(--amb)}
-.acc{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.acc .dl{margin:4px 0}
 .app h2{margin:0;font-size:1.2rem}
 .app p{margin:2px 0 8px;color:var(--mut)}
 .meta{font-size:.88rem;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 14px;margin-bottom:12px}
@@ -27,8 +22,6 @@ h1{font:700 clamp(2rem,7vw,3rem)/1.05 Georgia,"Times New Roman",serif;margin:0 0
 .dl{display:inline-block;background:var(--btn);color:#fff;text-decoration:none;font:600 1rem system-ui,sans-serif;padding:11px 22px;border-radius:10px;border:0;cursor:pointer;margin:4px 0}
 .dl:hover{background:var(--btn2)}
 .dl.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.dl.peligro{background:var(--err);color:#fff}
-.dl:disabled{opacity:.6}
 .dl:focus-visible,summary:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
 details{margin-top:26px;border-top:1px solid var(--line);padding-top:16px}
 summary{cursor:pointer;font-weight:600}
@@ -36,7 +29,22 @@ details ol{color:var(--mut);padding-left:20px;max-width:56ch}
 .msg{color:var(--mut)}
 .adm{margin-top:40px;font-size:.85rem}
 .adm a{color:var(--mut)}
-dialog{border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:20px;width:min(92vw,460px);max-height:90vh;overflow:auto}
+/* rueda de progreso */
+.ring{--p:0;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;flex:none;background:conic-gradient(var(--btn) calc(var(--p)*1%),var(--line) 0)}
+.ring::before{content:"";grid-area:1/1;width:50px;height:50px;border-radius:50%;background:var(--card)}
+.ring b{grid-area:1/1;position:relative;font-size:.85rem}
+.ring.spin{background:conic-gradient(var(--btn) 28%,var(--line) 0);animation:giro 1s linear infinite}
+.ring.spin b{display:none}
+@keyframes giro{to{transform:rotate(1turn)}}
+@media (prefers-reduced-motion:reduce){.ring.spin{animation-duration:3s}}
+.prog{display:flex;gap:12px;align-items:center;margin-top:12px}
+.prog div div:first-child{font-weight:600}
+.prog .msg{font-size:.88rem}
+.centro{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;margin:8px 0}
+.centro .ring{width:110px;height:110px}
+.centro .ring::before{width:88px;height:88px}
+.centro .ring b{font-size:1.3rem}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:20px;width:min(92vw,460px)}
 dialog::backdrop{background:rgba(0,0,0,.6)}
 dialog h3{margin:0 0 10px;font:700 1.3rem Georgia,serif}
 dialog label{display:block;font-size:.9rem;color:var(--mut);margin:10px 0}
@@ -48,9 +56,6 @@ dialog .dl{display:block;width:100%;text-align:center}
 </style>
 </head>
 <body>
-<script>
-setTimeout(function(){var l=document.getElementById('lista');if(l&&/Cargando/.test(l.textContent)){l.innerHTML='<p class="msg" style="color:#b3261e">La página no terminó de cargar. Casi seguro el index.html quedó incompleto al pegarlo. Súbelo como archivo (Add file > Upload files) en vez de pegarlo.</p>';}},6000);
-</script>
 <main class="wrap">
   <h1>Descarga las apps de La Botella</h1>
   <p class="sub">Elige tu app y pulsa Descargar. Siempre encontrarás aquí la versión más reciente.</p>
@@ -58,13 +63,13 @@ setTimeout(function(){var l=document.getElementById('lista');if(l&&/Cargando/.te
   <details>
     <summary>Cómo instalar en Android</summary>
     <ol>
-      <li>Pulsa Descargar y espera a que termine el archivo.</li>
+      <li>Pulsa Descargar y espera a que la rueda llegue al 100%.</li>
       <li>Abre el archivo desde las notificaciones o desde Descargas.</li>
       <li>Si Android lo pide, permite instalar apps desde este navegador.</li>
       <li>Pulsa Instalar. Para actualizar, descarga la nueva versión e instálala encima: no pierdes tus datos.</li>
     </ol>
   </details>
-  <p class="adm"><a href="#" id="abrir">Administrador</a> · <span style="color:var(--mut)">panel v3</span></p>
+  <p class="adm"><a href="#" id="abrir">Administrador</a></p>
 </main>
 
 <dialog id="dlg">
@@ -76,35 +81,29 @@ setTimeout(function(){var l=document.getElementById('lista');if(l&&/Cargando/.te
   </div>
   <div data-step="token" hidden>
     <h3>Conectar con GitHub</h3>
-    <p class="msg">Pega tu token de GitHub (empieza con github_pat_). Se guarda solo en este teléfono.</p>
+    <p class="msg">Pega tu token de GitHub (empieza con github_pat_). Queda guardado en este teléfono y no se vuelve a pedir.</p>
     <label>Token<input id="tk" type="password" autocomplete="off"></label>
     <button class="dl" id="gtk">Guardar y continuar</button>
   </div>
   <div data-step="pick" hidden>
     <h3>Subir una APK</h3>
     <label>Elige el archivo de tu teléfono<input id="f" type="file"></label>
-    <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
-    <button class="dl sec" id="bi">Cambiar ícono de una app</button>
-    <button class="dl sec" id="bd">Eliminar una app</button>
-    <p class="msg"><a href="#" id="otk">Quitar token de este teléfono</a><br><a href="#" id="salir">Cerrar sesión</a></p>
+    <p class="msg"><a href="#" id="otk">Cambiar el token</a><br><a href="#" id="salir">Cerrar sesión</a></p>
   </div>
   <div data-step="modo" hidden>
     <h3 id="fn"></h3>
     <p class="msg">¿Qué quieres hacer con este archivo?</p>
     <button class="dl" id="bn">APK nueva</button>
     <button class="dl sec" id="br">Reescribir una existente</button>
-    <button class="dl sec" data-volver>Volver</button>
   </div>
   <div data-step="nueva" hidden>
     <h3>APK nueva</h3>
     <label>Nombre de la app<input id="nn"></label>
     <label>Letra del ícono<input id="ni" maxlength="2"></label>
     <label>Descripción (opcional)<input id="nd"></label>
-    <label>Ícono (imagen, opcional)<input id="nim" type="file" accept="image/*"></label>
     <label>Versión<input id="nv" value="1.0"></label>
     <label>Qué trae (opcional)<input id="nt"></label>
     <button class="dl" id="sn">Subir app nueva</button>
-    <button class="dl sec" data-volver>Volver</button>
   </div>
   <div data-step="rees" hidden>
     <h3>¿Cuál reescribes?</h3>
@@ -112,59 +111,61 @@ setTimeout(function(){var l=document.getElementById('lista');if(l&&/Cargando/.te
     <label>Nueva versión<input id="rv"></label>
     <label>Qué cambió (opcional)<input id="rt"></label>
     <button class="dl" id="sr">Reemplazar y subir</button>
-    <button class="dl sec" data-volver>Volver</button>
-  </div>
-  <div data-step="icono" hidden>
-    <h3>¿A cuál le cambias el ícono?</h3>
-    <div id="li"></div>
-    <label>Imagen (PNG o JPG, cuadrada se ve mejor)<input id="if2" type="file" accept="image/*"></label>
-    <button class="dl" id="si2">Guardar ícono</button>
-    <button class="dl sec" data-volver>Volver</button>
-  </div>
-  <div data-step="borrar" hidden>
-    <h3>¿Cuál eliminas?</h3>
-    <div id="ld"></div>
-    <button class="dl peligro" id="sd">Continuar</button>
-    <button class="dl sec" data-volver>Volver</button>
-  </div>
-  <div data-step="conf" hidden>
-    <h3>Confirmar</h3>
-    <p class="msg" id="cm"></p>
-    <button class="dl peligro" id="si">Sí, eliminar</button>
-    <button class="dl sec" data-volver>Cancelar</button>
   </div>
   <div data-step="prog" hidden>
-    <h3 id="pt">Subiendo…</h3>
-    <p id="pm" class="msg"></p>
-    <button class="dl sec" data-volver id="pv" hidden>Volver al panel</button>
+    <div class="centro">
+      <div class="ring" id="rg"><b id="rp">0%</b></div>
+      <h3 id="pt">Subiendo…</h3>
+      <p id="pm" class="msg"></p>
+    </div>
   </div>
   <p id="err" class="error" role="alert"></p>
   <button class="dl sec" id="x">Cerrar</button>
 </dialog>
 
 <script>
-/* ---------- Lista pública ---------- */
+/* ---------- Utilidades ---------- */
+const el = (tag, cls, text) => { const e = document.createElement(tag); if(cls) e.className = cls; if(text !== undefined) e.textContent = text; return e; };
+const tam = n => { const m = n/1048576; return (m >= 10 ? Math.round(m) : m.toFixed(1)) + ' MB'; };
+const resta = s => s < 60 ? s + ' s' : Math.ceil(s/60) + ' min';
+function pon(ring, p){ ring.classList.remove('spin'); ring.style.setProperty('--p', p); const b = ring.querySelector('b'); if(b) b.textContent = Math.round(p) + '%'; }
+function gira(ring){ ring.classList.add('spin'); }
+
+/* ---------- Lista pública y descarga con progreso ---------- */
 const lista = document.getElementById('lista');
-function el(tag, cls, text){ const e = document.createElement(tag); if(cls) e.className = cls; if(text !== undefined) e.textContent = text; return e; }
-const CNT = 'https://abacus.jasoncameron.dev', NS = 'labotella-aleman950714';
-function mkIco(a){
-  const d = el('div','ico');
-  if(a.iconoImg){
-    d.classList.add('img');
-    const im = document.createElement('img'); im.alt = '';
-    im.onerror = () => { d.classList.remove('img'); d.replaceChildren(); d.textContent = a.icono || a.nombre[0]; };
-    im.src = a.iconoImg + '?v=' + encodeURIComponent(a.iconoV || a.version);
-    d.append(im);
-  } else d.textContent = a.icono || a.nombre[0];
-  return d;
+
+async function bajar(a, link, pr, ring, l1, l2){
+  const directo = a.archivo + '?v=' + encodeURIComponent(a.version);
+  const nombre = a.id + '-v' + a.version + '.apk';
+  link.style.pointerEvents = 'none'; link.style.opacity = '.6';
+  pr.hidden = false; pon(ring, 0); l1.textContent = 'Conectando…'; l2.textContent = '';
+  try{
+    const r = await fetch(directo);
+    if(!r.ok || !r.body) throw new Error('sin flujo');
+    const total = +r.headers.get('content-length') || 0;
+    const rd = r.body.getReader(), partes = []; let got = 0; const t0 = Date.now();
+    if(!total) gira(ring);
+    for(;;){
+      const {done, value} = await rd.read(); if(done) break;
+      partes.push(value); got += value.length;
+      if(total){
+        const p = got*100/total, v = got/Math.max((Date.now()-t0)/1000, .2);
+        pon(ring, p);
+        l1.textContent = 'Descargando… ' + Math.floor(p) + '%';
+        l2.textContent = 'Faltan ' + tam(total-got) + ' · unos ' + resta(Math.ceil((total-got)/Math.max(v,1)));
+      }else{ l1.textContent = 'Descargando… ' + tam(got); }
+    }
+    const u = URL.createObjectURL(new Blob(partes, {type:'application/vnd.android.package-archive'}));
+    const x = document.createElement('a'); x.href = u; x.download = nombre; document.body.append(x); x.click(); x.remove();
+    setTimeout(() => URL.revokeObjectURL(u), 120000);
+    pon(ring, 100); l1.textContent = 'Descarga lista ✔';
+    l2.textContent = 'Abre el archivo desde las notificaciones o Descargas para instalar.';
+  }catch(e){
+    pr.hidden = true;                       // plan B: descarga directa del navegador
+    const x = document.createElement('a'); x.href = directo; x.download = nombre; document.body.append(x); x.click(); x.remove();
+  }finally{ link.style.pointerEvents = ''; link.style.opacity = ''; }
 }
-function pintar(cs){ const n = +cs.dataset.n; cs.replaceChildren(el('b','',String(n)), document.createTextNode(n === 1 ? ' descarga' : ' descargas')); cs.hidden = false; }
-function contar(id, cs){
-  fetch(CNT + '/get/' + NS + '/' + id)
-    .then(r => r.status === 404 ? {value:0} : (r.ok ? r.json() : Promise.reject()))
-    .then(j => { if(typeof j.value !== 'number') return; cs.dataset.n = j.value; pintar(cs); })
-    .catch(() => {});
-}
+
 fetch('apps.json?t=' + Date.now())
   .then(r => { if(!r.ok) throw 0; return r.json(); })
   .then(d => {
@@ -172,8 +173,7 @@ fetch('apps.json?t=' + Date.now())
     if(!d.apps.length){ lista.append(el('p','msg','Todavía no hay apps publicadas.')); return; }
     d.apps.forEach(a => {
       const card = el('article','app');
-      card.id = 'app-' + a.id;
-      card.append(mkIco(a));
+      card.append(el('div','ico',a.icono || a.nombre[0]));
       const body = el('div');
       body.append(el('h2','',a.nombre));
       if(a.descripcion) body.append(el('p','',a.descripcion));
@@ -184,31 +184,18 @@ fetch('apps.json?t=' + Date.now())
       });
       body.append(meta);
       if(a.notas) body.append(el('p','notas',a.notas));
-      const cs = el('span','contador'); cs.hidden = true; meta.append(cs); contar(a.id, cs);
-      const acc = el('div','acc');
       const link = el('a','dl','Descargar');
       link.href = a.archivo + '?v=' + encodeURIComponent(a.version);
       link.setAttribute('download','');
-      link.addEventListener('click', () => {
-        fetch(CNT + '/hit/' + NS + '/' + a.id, {keepalive:true}).catch(() => {});
-        if(cs.dataset.n !== undefined){ cs.dataset.n = +cs.dataset.n + 1; pintar(cs); }
-      });
-      const sh = el('button','dl sec','Compartir'); sh.type = 'button';
-      sh.onclick = async () => {
-        const u = location.origin + location.pathname + '#app-' + a.id;
-        try{
-          if(navigator.share){ await navigator.share({title:a.nombre, text:'Descarga ' + a.nombre, url:u}); return; }
-          await navigator.clipboard.writeText(u); sh.textContent = '¡Enlace copiado!'; setTimeout(() => sh.textContent = 'Compartir', 2000);
-        }catch(e){ if(e && e.name === 'AbortError') return; window.prompt('Copia este enlace:', u); }
-      };
-      acc.append(link, sh); body.append(acc);
+      const pr = el('div','prog'); pr.hidden = true;
+      const ring = el('div','ring'); ring.append(el('b','','0%'));
+      const tx = el('div'), l1 = el('div'), l2 = el('div','msg');
+      tx.append(l1, l2); pr.append(ring, tx);
+      link.onclick = e => { e.preventDefault(); bajar(a, link, pr, ring, l1, l2); };
+      body.append(link, pr);
       card.append(body);
       lista.append(card);
     });
-    if(location.hash.length > 1){
-      const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-      if(t && t.classList.contains('app')){ t.classList.add('dest'); t.scrollIntoView({block:'center'}); }
-    }
   })
   .catch(() => { lista.replaceChildren(el('p','msg','No se pudo cargar la lista. Recarga la página.')); });
 
@@ -217,78 +204,74 @@ const OWNER = 'aleman950714-cyber', REPO = 'apks', BR = 'main';
 const HASH = '5ff4c5356b7a1630131adb073747a92632dd838ca10aee3d7b0f0a0efc224cef'; // huella de usuario:contraseña (la contraseña no está escrita aquí)
 const $ = id => document.getElementById(id);
 const dlg = $('dlg');
-let archivo = null, apps = [], elegida = null;
+let archivo = null, apps = [];
 
 function go(n){ document.querySelectorAll('[data-step]').forEach(s => s.hidden = s.dataset.step !== n); err(''); }
 function err(m){ $('err').textContent = m; }
 async function sha(s){ const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2,'0')).join(''); }
 const slug = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const hoy = () => new Date().toLocaleDateString('en-CA');
-const tam = n => { const m = n/1048576; return (m >= 10 ? Math.round(m) : m.toFixed(1)) + ' MB'; };
 const tok = () => localStorage.getItem('ghtoken');
 const H = () => ({Authorization:'Bearer ' + tok(), Accept:'application/vnd.github+json'});
 const url = p => 'https://api.github.com/repos/' + OWNER + '/' + REPO + '/contents/' + p.split('/').map(encodeURIComponent).join('/');
 
-function fallo(r){
-  if(r.status === 401) return new Error('El token no es válido o ya venció. Quítalo y pega uno nuevo.');
-  if(r.status === 403 || r.status === 404) return new Error('El token no tiene permiso en el repositorio apks (debe tener Contents: Read and write).');
-  if(r.status === 409 || r.status === 422) return new Error('GitHub detectó un cambio al mismo tiempo. Intenta de nuevo.');
-  return new Error('GitHub respondió con error ' + r.status + '.');
+function fallo(status){
+  const e = new Error(
+    status === 401 ? 'GitHub no acepta el token (venció o está mal copiado). Pega uno nuevo.' :
+    status === 403 || status === 404 ? 'El token no tiene permiso en el repositorio apks (debe tener Contents: Read and write).' :
+    status === 409 || status === 422 ? 'GitHub detectó un cambio al mismo tiempo. Intenta de nuevo.' :
+    'GitHub respondió con error ' + status + '.');
+  e.status = status; return e;
 }
+// Accept "object": también funciona con archivos de más de 1 MB (devuelve el sha)
 async function getFile(p){
-  const r = await fetch(url(p) + '?ref=' + BR + '&t=' + Date.now(), {headers:H(), cache:'no-store'});
+  const r = await fetch(url(p) + '?ref=' + BR + '&t=' + Date.now(), {headers:{...H(), Accept:'application/vnd.github.object+json'}, cache:'no-store'});
   if(r.status === 404) return null;
-  if(!r.ok) throw fallo(r);
+  if(!r.ok) throw fallo(r.status);
   return r.json();
 }
-async function putFile(p, b64, msg, shaPrev){
-  const body = {message:msg, content:b64, branch:BR}; if(shaPrev) body.sha = shaPrev;
-  const r = await fetch(url(p), {method:'PUT', headers:H(), body:JSON.stringify(body)});
-  if(!r.ok) throw fallo(r);
-}
-async function delFile(p, shaPrev, msg){
-  const r = await fetch(url(p), {method:'DELETE', headers:H(), body:JSON.stringify({message:msg, sha:shaPrev, branch:BR})});
-  if(!r.ok) throw fallo(r);
+// PUT con XMLHttpRequest para poder medir el avance de la subida
+function enviar(p, cuerpo, onp){
+  return new Promise((ok, ko) => {
+    const x = new XMLHttpRequest(); x.open('PUT', url(p));
+    const h = H(); for(const k in h) x.setRequestHeader(k, h[k]);
+    x.setRequestHeader('Content-Type','application/json');
+    x.upload.onprogress = e => { if(onp && e.lengthComputable) onp(e.loaded/e.total); };
+    x.onload = () => (x.status >= 200 && x.status < 300) ? ok() : ko(fallo(x.status));
+    x.onerror = () => ko(new Error('Se cortó la conexión. Revisa tu internet e intenta de nuevo.'));
+    x.send(cuerpo);
+  });
 }
 const dec = c => JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(c.replace(/\n/g,'')), x => x.charCodeAt(0))));
 const enc = o => { const u = new TextEncoder().encode(JSON.stringify(o,null,2) + '\n'); let s = ''; u.forEach(x => s += String.fromCharCode(x)); return btoa(s); };
-const leer = f => new Promise((ok,ko) => { const r = new FileReader(); r.onload = () => ok(r.result.split(',')[1]); r.onerror = () => ko(new Error('No pude leer el archivo.')); r.readAsDataURL(f); });
-
-async function iconoB64(f){
-  if(!/^image\//.test(f.type)) throw new Error('El ícono debe ser una imagen (PNG o JPG).');
-  const u = URL.createObjectURL(f);
-  try{
-    const im = await new Promise((ok,ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ko(new Error('No pude abrir esa imagen.')); i.src = u; });
-    const S = 192, c = document.createElement('canvas'); c.width = c.height = S;
-    const w = im.naturalWidth, h = im.naturalHeight, l = Math.min(w,h);
-    c.getContext('2d').drawImage(im,(w-l)/2,(h-l)/2,l,l,0,0,S,S);
-    const blob = await new Promise(ok => c.toBlob(ok,'image/png'));
-    if(!blob) throw new Error('No pude preparar el ícono.');
-    return await leer(blob);
-  } finally { URL.revokeObjectURL(u); }
+const b64 = f => new Promise((ok,ko) => { const r = new FileReader(); r.onload = () => ok(r.result.split(',')[1]); r.onerror = () => ko(new Error('No pude leer el archivo.')); r.readAsDataURL(f); });
+// Convierte la APK a base64 por trozos (3 MB) para no llenar la memoria del teléfono
+async function armar(f, msg, shaPrev, onp){
+  const pre = '{"message":' + JSON.stringify(msg) + ',"branch":"' + BR + '"' + (shaPrev ? ',"sha":' + JSON.stringify(shaPrev) : '') + ',"content":"';
+  const partes = [pre], CH = 3*1024*1024;
+  for(let o = 0; o < f.size; o += CH){ partes.push(await b64(f.slice(o, o+CH))); onp(Math.min(1, (o+CH)/f.size)); }
+  partes.push('"}'); return new Blob(partes, {type:'application/json'});
 }
-function listar(boxId){
-  const box = $(boxId); box.replaceChildren();
-  if(!apps.length){ box.append(el('p','msg','No hay apps publicadas.')); return; }
-  apps.forEach((a,i) => { const l = el('label','op'); const r = el('input'); r.type = 'radio'; r.name = 'ra'; r.value = i; l.append(r, document.createTextNode(a.nombre + ' (v' + a.version + ')')); box.append(l); });
-}
-async function cargarApps(){ const cur = await getFile('apps.json'); apps = dec(cur.content).apps; }
+const json = (msg, contenido, shaPrev) => JSON.stringify({message:msg, content:contenido, branch:BR, sha:shaPrev});
 
 $('abrir').onclick = e => { e.preventDefault(); dlg.showModal(); go(sessionStorage.adm ? (tok() ? 'pick' : 'token') : 'login'); };
 $('x').onclick = () => dlg.close();
-document.querySelectorAll('[data-volver]').forEach(b => b.onclick = () => go('pick'));
 $('entrar').onclick = async () => {
   const h = await sha($('u').value.trim().toLowerCase() + ':' + $('p').value);
   if(h !== HASH){ await new Promise(r => setTimeout(r,1000)); return err('Usuario o contraseña incorrectos.'); }
   sessionStorage.adm = '1'; $('p').value = ''; go(tok() ? 'pick' : 'token');
 };
 $('gtk').onclick = async () => {
-  const t = $('tk').value.trim(); if(!t) return err('Pega el token.');
+  const t = $('tk').value.replace(/\s+/g,''); if(!t) return err('Pega el token.');
   localStorage.setItem('ghtoken', t);
   try{
-    const r = await fetch('https://api.github.com/repos/' + OWNER + '/' + REPO, {headers:H()});
-    if(!r.ok) throw fallo(r);
-    const j = await r.json(); if(j.permissions && !j.permissions.push) throw new Error('El token solo puede leer. Créalo con Contents: Read and write.');
+    let r = await fetch('https://api.github.com/user', {headers:H()});
+    if(r.status === 401) throw new Error('GitHub no reconoce ese token. Cópialo completo (empieza con github_pat_) o crea uno nuevo.');
+    r = await fetch('https://api.github.com/repos/' + OWNER + '/' + REPO, {headers:H()});
+    if(r.status === 404) throw new Error('El token es válido pero no tiene acceso al repositorio apks. Al crearlo marca "Only select repositories" y elige apks.');
+    if(!r.ok) throw fallo(r.status);
+    const j = await r.json();
+    if(j.permissions && !j.permissions.push) throw new Error('El token solo puede leer. Créalo con Contents: Read and write.');
     $('tk').value = ''; go('pick');
   }catch(e){ localStorage.removeItem('ghtoken'); err(e.message); }
 };
@@ -302,102 +285,46 @@ $('f').onchange = e => {
 };
 $('bn').onclick = () => go('nueva');
 $('br').onclick = async () => {
-  try{ await cargarApps(); listar('lr'); go('rees'); }catch(e){ err(e.message); }
-};
-$('bi').onclick = async () => {
-  try{ await cargarApps(); listar('li'); go('icono'); }catch(e){ err(e.message); }
-};
-$('si2').onclick = () => {
-  const s = document.querySelector('#li input[name=ra]:checked'), f = $('if2').files[0];
-  if(!s) return err('Marca a cuál app le vas a cambiar el ícono.');
-  if(!f) return err('Elige una imagen.');
-  cambiarIcono(apps[+s.value], f);
-};
-$('bd').onclick = async () => {
-  try{ await cargarApps(); listar('ld'); go('borrar'); }catch(e){ err(e.message); }
+  try{
+    const cur = await getFile('apps.json'); apps = dec(cur.content).apps;
+    const box = $('lr'); box.replaceChildren();
+    apps.forEach((a,i) => { const l = el('label','op'); const r = el('input'); r.type = 'radio'; r.name = 'ra'; r.value = i; l.append(r, document.createTextNode(a.nombre + ' (v' + a.version + ')')); box.append(l); });
+    go('rees');
+  }catch(e){ err(e.message); }
 };
 $('sn').onclick = () => {
   const nombre = $('nn').value.trim(), version = $('nv').value.trim();
   if(!nombre || !version) return err('Escribe el nombre y la versión.');
   const id = slug(nombre); if(!id) return err('El nombre no es válido.');
-  subir({id, nombre, icono:($('ni').value.trim() || nombre[0]).toUpperCase(), descripcion:$('nd').value.trim(), archivo:'apks/' + id + '.apk'}, true, version, $('nt').value.trim(), $('nim').files[0]);
+  subir({id, nombre, icono:($('ni').value.trim() || nombre[0]).toUpperCase(), descripcion:$('nd').value.trim(), archivo:'apks/' + id + '.apk'}, true, version, $('nt').value.trim());
 };
 $('sr').onclick = () => {
-  const s = document.querySelector('#lr input[name=ra]:checked'), version = $('rv').value.trim();
+  const s = document.querySelector('input[name=ra]:checked'), version = $('rv').value.trim();
   if(!s) return err('Marca cuál app vas a reescribir.');
   if(!version) return err('Escribe la nueva versión.');
   subir(apps[+s.value], false, version, $('rt').value.trim());
 };
-$('sd').onclick = () => {
-  const s = document.querySelector('#ld input[name=ra]:checked');
-  if(!s) return err('Marca cuál app vas a eliminar.');
-  elegida = apps[+s.value];
-  $('cm').textContent = 'Vas a eliminar "' + elegida.nombre + '" y su APK. Esto no se puede deshacer desde aquí.';
-  go('conf');
-};
-$('si').onclick = () => borrar(elegida);
-
-function fin(titulo, msg){ $('pt').textContent = titulo; $('pm').textContent = msg; $('pv').hidden = false; }
-
-async function subir(app, nueva, version, notas, icono){
-  go('prog'); $('pv').hidden = true; $('pt').textContent = 'Subiendo…';
-  const m = t => $('pm').textContent = t;
+async function subir(app, nueva, version, notas){
+  const rg = $('rg'), t = x => $('pt').textContent = x, m = x => $('pm').textContent = x;
+  go('prog'); pon(rg, 0); t('Preparando…'); m('No cierres esta ventana.');
   try{
-    let ib64 = null;
-    if(icono){ m('Preparando el ícono…'); ib64 = await iconoB64(icono); }
-    m('Leyendo el archivo…'); const b64 = await leer(archivo);
-    m(nueva ? 'Subiendo la APK nueva… puede tardar.' : 'Reemplazando la APK anterior… puede tardar.');
     const ex = await getFile(app.archivo);
     if(nueva && ex) throw new Error('Ya hay una app con ese nombre. Usa "Reescribir una existente".');
-    await putFile(app.archivo, b64, (nueva ? 'Nueva: ' : 'Actualizar: ') + app.nombre + ' v' + version, ex && ex.sha);
-    if(ib64){
-      m('Subiendo el ícono…'); const ip = 'apks/icons/' + app.id + '.png', ei = await getFile(ip);
-      await putFile(ip, ib64, 'Ícono: ' + app.nombre, ei && ei.sha);
-      app = {...app, iconoImg:ip, iconoV:Date.now()};
-    }
-    m('Actualizando la lista de apps…');
+    t('Preparando el archivo…');
+    const cuerpo = await armar(archivo, (nueva ? 'Nueva: ' : 'Actualizar: ') + app.nombre + ' v' + version, ex && ex.sha, p => pon(rg, p*100));
+    t('Subiendo la APK…'); pon(rg, 0);
+    await enviar(app.archivo, cuerpo, p => { pon(rg, p*100); if(p >= 1){ gira(rg); t('GitHub la está guardando…'); } });
+    t('Actualizando la lista…'); gira(rg);
     const cur = await getFile('apps.json'), data = dec(cur.content);
     const i = data.apps.findIndex(a => a.id === app.id), datos = {version, fecha:hoy(), tamano:tam(archivo.size)};
-    if(i < 0) data.apps.push({...app, ...datos, notas:notas}); else data.apps[i] = {...data.apps[i], ...datos, notas:notas || data.apps[i].notas};
-    await putFile('apps.json', enc(data), 'Lista: ' + app.nombre + ' v' + version, cur.sha);
-    fin('Listo', 'La página se actualiza en 1 o 2 minutos. Luego recárgala para ver los cambios.');
-    archivo = null; $('f').value = ''; $('nim').value = '';
-  }catch(e){ fin('No se pudo subir', ''); err(e.message); }
-}
-
-async function cambiarIcono(app, file){
-  go('prog'); $('pv').hidden = true; $('pt').textContent = 'Guardando ícono…';
-  const m = t => $('pm').textContent = t;
-  try{
-    m('Preparando la imagen…'); const b64 = await iconoB64(file);
-    const ip = 'apks/icons/' + app.id + '.png';
-    m('Subiendo el ícono…'); const ei = await getFile(ip);
-    await putFile(ip, b64, 'Ícono: ' + app.nombre, ei && ei.sha);
-    m('Actualizando la lista…');
-    const cur = await getFile('apps.json'), data = dec(cur.content);
-    const i = data.apps.findIndex(a => a.id === app.id);
-    if(i < 0) throw new Error('La app ya no está en la lista.');
-    data.apps[i] = {...data.apps[i], iconoImg:ip, iconoV:Date.now()};
-    await putFile('apps.json', enc(data), 'Lista: ícono de ' + app.nombre, cur.sha);
-    fin('Listo', 'La página se actualiza en 1 o 2 minutos. Luego recárgala para ver el ícono.');
-    $('if2').value = '';
-  }catch(e){ fin('No se pudo cambiar el ícono', ''); err(e.message); }
-}
-
-async function borrar(app){
-  go('prog'); $('pv').hidden = true; $('pt').textContent = 'Eliminando…';
-  const m = t => $('pm').textContent = t;
-  try{
-    m('Quitando la app de la lista…');
-    const cur = await getFile('apps.json'), data = dec(cur.content);
-    data.apps = data.apps.filter(a => a.id !== app.id);
-    await putFile('apps.json', enc(data), 'Lista: quitar ' + app.nombre, cur.sha);
-    m('Borrando el archivo APK…');
-    const ex = await getFile(app.archivo);
-    if(ex) await delFile(app.archivo, ex.sha, 'Eliminar: ' + app.nombre);
-    if(app.iconoImg){ const ei = await getFile(app.iconoImg); if(ei) await delFile(app.iconoImg, ei.sha, 'Eliminar ícono: ' + app.nombre); }
-    fin('Listo', '"' + app.nombre + '" fue eliminada. La página se actualiza en 1 o 2 minutos. Luego recárgala.');
-  }catch(e){ fin('No se pudo eliminar', ''); err(e.message); }
+    if(i < 0) data.apps.push({...app, ...datos, notas}); else data.apps[i] = {...data.apps[i], ...datos, notas:notas || data.apps[i].notas};
+    await enviar('apps.json', json('Lista: ' + app.nombre + ' v' + version, enc(data), cur.sha));
+    pon(rg, 100); t('¡Listo! ✔'); m('La página se actualiza en 1 o 2 minutos. Luego recárgala para ver los cambios.');
+    archivo = null; $('f').value = '';
+  }catch(e){
+    if(e.status === 401){ localStorage.removeItem('ghtoken'); go('token'); return err(e.message); }
+    t('No se pudo subir'); m(''); rg.classList.remove('spin'); err(e.message);
+  }
 }
 </script>
 </body>
