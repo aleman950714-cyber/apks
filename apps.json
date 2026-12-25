@@ -17,11 +17,11 @@
       "nombre": "la_botella_conductores.apk",
       "icono": "B",
       "descripcion": "Alternativa extra para choferes, la mejor forma de tener tus viajes desde la comodidad del teléfono.",
-      "version": "2.0",
-      "fecha": "2026-12-23",
-      "tamano": "37 MB",
-      "bytes": 38832489,
-      "notas": "Conductores ponen precio a su viaje y tiempo de recogida/Conductores ven la ruta del viaje/ Conductores pueden ser escogido por los clientes directamente",
+      "version": "2.1",
+      "fecha": "2026-12-25",
+      "tamano": "38 MB",
+      "bytes": 40045753,
+      "notas": "Mejoras en recibir solicitudes de viajes/ Implementación que puedas solicitar registro si no tienes licencia operativa u otro documento/ Puedes coger viajes que vayan solicitando los clientes.",
       "partes": 5
     }
   ]
