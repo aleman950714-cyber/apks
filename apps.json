@@ -5,11 +5,11 @@
       "nombre": "la_botella_clientes.apk",
       "icono": "A",
       "descripcion": "La mejor manera de llegar a donde quieras gestionando el transporte desde el teléfono.",
-      "version": "2.0",
-      "fecha": "2026-12-23",
-      "tamano": "37 MB",
-      "bytes": 38780885,
-      "notas": "Clientes pueden elegir conductores conocidos cercanos/ Pueden recibir varias solicitudes de conductores y elegir a su conveniencia por precios y rapidez",
+      "version": "2.1",
+      "fecha": "2026-12-25",
+      "tamano": "38 MB",
+      "bytes": 39502405,
+      "notas": "Solicitud de viajes/mayor cantidad de conductores",
       "partes": 5
     },
     {
