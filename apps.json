@@ -17,11 +17,11 @@
       "nombre": "la_botella_conductores.apk",
       "icono": "B",
       "descripcion": "Alternativa extra para choferes, la mejor forma de tener tus viajes desde la comodidad del teléfono.",
-      "version": "2.2",
+      "version": "1.1.2",
       "fecha": "2026-12-27",
       "tamano": "38 MB",
-      "bytes": 40046269,
-      "notas": "Mayor posibilidad de viajes/Más seguridad para el conductor porque los clientes tienen que poner su foto de perfil y carnet de identidad",
+      "bytes": 40300450,
+      "notas": "Optimizacion de datos moviles. mejoras visuales y organizacion de opciones",
       "partes": 5
     }
   ]
